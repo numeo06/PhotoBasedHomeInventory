@@ -7,11 +7,51 @@ least one real problem and how we fixed it. Fill in an entry right after each on
 
 **Pending for Section 9C.** Complete three entries, including one that describes a real problem and how you fixed it.
 
-### Interaction 1: <short title> (name, date)
-- What I wanted:
-- What I asked:
-- What happened:
-- What I did next:
+### Interaction 1:  Building the upload and review page
+
+**What I wanted** 
+I wanted to build the main upload page where users could select a photo, preview it, and review the items suggested by the applications. Users also needed to be able to remove, rename, or manually remove items.
+
+**What I asked**
+I asked Claude to help build the Flask and Jinja upload page with a location label, photo upload, browser preview, and editable item rows. I also asked it to validate uploaded files and explain how to test the browser workflow. 
+
+**What happened**
+Claude helped create the upload interface and the JavaScript needed to preview photos and edit suggested items. It also helped implement server-side checks for file types, file sizes, and image dimensions.
+
+**What I did next**
+
+I ran the application locally and tested the upload process in my browser. I uploaded a photo, checked that the preview appeared, and tested the item editing features. I also checked that invalid uploads were rejected.
+
+### Interaction 2:  Connecting the upload page to the real detector
+
+**What I wanted** 
+I wanted the upload page to work with the actual object detection model instead of displaying the temporary sample items. Users needed to be able to review and correct the model's suggestions.
+
+**What I asked**
+I asked Claude to help connect the upload workflow to the Flask /scan route and handle the different responses returned by the detector. I also asked it to display appropriate messages while scanning and when errors occurred.
+
+**What happened**
+The upload workflow was connected to the real detector. The page could display suggested items and handle different scanning states, including invalid files, no detections, and model errors.
+
+**What I did next**
+
+I tested the upload process using an actual photo and checked that the suggested items appeared in the review area. I also verified that I could rename, remove, and manually add items before saving.
+
+### Interaction 3:   Implementing inventory saving and search 
+
+**What I wanted** 
+I wanted users to be able to save their item lists under different location names, reopen saved inventories, and search for items later. I also wanted users to be able to edit an existing inventory without accidentally creating another one.
+
+**What I asked**
+I asked Claude to help implement the remaining Day 4 Flask routes for creating, loading, and updating inventories, along with the search route. I also asked it to connect these routes to the existing database functions and update the JavaScript interface to support saving, editing, and displaying saved inventories.
+
+**What happened**
+Claude helped implement the Flask routes and connect them to the database. The application could now create new inventories, update existing ones, display saved locations in an archive, and search for items by name. It also distinguished between creating a new inventory and editing an existing one.
+
+**What I did next**
+
+I ran the application and tested the save, edit, and search workflows in my browser. I saved items under two different locations, restarted Flask, and searched for an item using mixed capitalization. Both locations appeared in the results. I then removed the item from one location, saved the changes, and searched again to confirm that only the other location appeared.
+
 
 ## Carter McDonald — Role B
 
