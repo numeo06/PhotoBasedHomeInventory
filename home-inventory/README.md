@@ -142,7 +142,7 @@ Locations (label, timestamps) and confirmed item names. Photos are never stored.
 
 ## Current limitations (Day 4)
 
-- Settings and Help are marked "soon". Locations can't be deleted from the page.
+- Locations can't be deleted from the page.
 - The detector only suggests labels from `config/labels.json`; everything else is added by hand.
 # PhotoBasedHomeInventory
 Local web app that answers “where did I put that?”: upload a drawer photo, review AI-suggested items from an on-device OWL-ViT model, save them to SQLite, and search by keyword. No API key needed.
