@@ -5,8 +5,6 @@ least one real problem and how we fixed it. Fill in an entry right after each on
 
 ## Branda Heng — Role A
 
-**Pending for Section 9C.** Complete three entries, including one that describes a real problem and how you fixed it.
-
 ### Interaction 1:  Building the upload and review page
 
 **What I wanted** 
