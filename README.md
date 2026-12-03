@@ -9,7 +9,7 @@ Scan a photo of a drawer to get suggested item names. Rename or remove incorrect
 - Python 3.11 (3.11.9 in the local environment), Flask 3.1.3 with Jinja, HTML, CSS, and vanilla JavaScript.
 - SQLite through Python's built-in `sqlite3` module (SQLite 3.45.1 in the local environment).
 - Pillow 13.0.0 for image validation and preparation.
-- CPU PyTorch 2.9.1+cpu, TorchVision 0.24.1+cpu, and Transformers 4.57.1 for local inference. `huggingface-hub` 0.36.2 handles the one-time model download. [Pinned dependencies](home-inventory/requirements.txt)
+- CPU PyTorch 2.9.1+cpu and Transformers 4.57.1 for local inference. `huggingface-hub` 0.36.2 handles the one-time model download. [Pinned dependencies](home-inventory/requirements.txt)
 - Local OWL-ViT base patch32 (`google/owlvit-base-patch32`), pinned to revision `cbc355fb364588351c5d51c7f74465e8e7ec6f72`. The detector loads the processor and Safetensors weights from disk and runs inference on the CPU. [Model setup script](home-inventory/scripts/setup_model.py)
 
 ## Setup and run on Windows (PowerShell)
@@ -31,7 +31,7 @@ The remaining commands call the virtual environment's Python directly, so activa
 
 ### 2. Install dependencies
 
-Run these commands from the repository root (`PhotoBasedHomeInventory`).
+Run these commands from the repository root (`PhotoBasedHomeInventory`). On Windows on ARM (for example, a Snapdragon laptop), first run `$env:PYYAML_FORCE_LIBYAML='0'` in the same PowerShell window. PyYAML has no prebuilt ARM package, and this setting lets pip build it without a C compiler.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r .\home-inventory\requirements.txt
