@@ -61,6 +61,16 @@ Run this command from the `home-inventory` app folder.
 
 Open [http://127.0.0.1:5000](http://127.0.0.1:5000). Flask creates `home-inventory/inventory.db` on first startup. Stop the server with Ctrl+C. On later runs, open PowerShell in `PhotoBasedHomeInventory\home-inventory` and repeat only the Flask command.
 
+### Use SnapSort with a sample photo
+
+1. With Flask running, open [http://127.0.0.1:5000](http://127.0.0.1:5000). In **Location**, enter **Garage Tool Drawer**. If an inventory is already open, click **New Location** first.
+2. Click **Choose a Photo**, select [drawer2.jpg](home-inventory/samples/drawer2.jpg) from `home-inventory/samples`, and click **Scan Items**.
+3. Review the suggestions under **Items**. Rename incorrect suggestions in their text fields and use the trash-can button to remove items that aren't in the drawer. If the detector misses the hammer, type **Hammer** in the manual item field and click **Add Item**.
+4. Click **Save Items**. In **Inventory Archive**, type `hammer` in the search box. Click the result for **Garage Tool Drawer** to reopen the inventory and see its saved items.
+5. To check persistence, stop Flask with Ctrl+C, run the same Flask command again, and reload the app. Search for `hammer` again. Finding **Garage Tool Drawer** confirms that SQLite retained the saved inventory across the restart.
+
+For a second sample, try [drawer1.jpg](home-inventory/samples/drawer1.jpg).
+
 ### Verification commands
 
 From `home-inventory`, run the unit suite and scan both committed drawer photos. The last command compares model load and first-scan time with later scans.
@@ -75,9 +85,9 @@ Using the existing Windows environment and downloaded model, `pip check` passed,
 
 ## Individual contributions
 
-**Num (Role A).** Built the upload and preview UI, editable item list, and validated Flask scan route that calls the detector. Built the SQLite inventory layer and the browser workflow for saving, reopening, updating, and searching inventories. Recorded the Day 3 scan and upload checks and the Day 4 browser save and search check. [Day 1 notes](DAY1_NOTES.txt), [Day 3 test results](DAY3_TEST_RESULTS.txt), [Day 4 notes](DAY4_NOTES.txt)
+**Branda (Role A).** Built the upload and preview UI, editable item list, and validated Flask scan route that calls the detector. Built the SQLite inventory layer and the browser workflow for saving, reopening, updating, and searching inventories. Recorded the Day 3 scan and upload checks and the Day 4 browser save and search check. [Day 1 notes](DAY1_NOTES.txt), [Day 3 test results](DAY3_TEST_RESULTS.txt), [Day 4 notes](DAY4_NOTES.txt)
 
-**Carter (Role B).** Set up the pinned OWL-ViT download and CPU inference, integrated the detector into the app's service interface, and added sample photos, a smoke check, and a timing script for detector verification. Carter also committed fixes for delayed save and scan responses in `162a137`, preserving newer editor changes and discarding stale scan results after a photo change. That commit is on `b/day4-editor-fixes` and is absent from the current `main`. Carter repeated the delayed-response checks in the browser. **Before submission:** Confirm whether the submission should include the fix.
+**Carter (Role B).** Set up the pinned OWL-ViT download and CPU inference, integrated the detector into the app's service interface, and added sample photos, a smoke check, and a timing script for detector verification. Carter fixed and rechecked delayed save and scan responses in the browser. A delayed save preserves newer unsaved edits and leaves any newly opened inventory in place. The editor discards a pending scan's results if the photo changes or is cleared before the response arrives.
 
 See the [team reflection](REFLECTION.md) for Section 9C.
 
@@ -86,8 +96,7 @@ See the [team reflection](REFLECTION.md) for Section 9C.
 - The detector uses the 15 fixed labels in [labels.json](home-inventory/config/labels.json) and a score threshold of 0.12. It can miss items or suggest an incorrect label. One kitchen drawer scan suggested scissors incorrectly. Review the list and rename, remove, or manually add items before saving. [Day 3 test results](DAY3_TEST_RESULTS.txt)
 - Uploads accept JPEG and PNG up to 10 MB (10,485,760 bytes) and 4096 × 4096 pixels. The app rejects other formats and corrupt images.
 - The first scan in a Flask process loads the model into memory. Later scans reuse it. The Day 3 run recorded 6.5 seconds for the first scan and 1.8 seconds for the next scan on that machine. [Day 3 test results](DAY3_TEST_RESULTS.txt)
-- Search matches saved item names. Settings, Help, and location deletion are unfinished. The detector sample unit test remains skipped. The standalone sample command above exercises the real model.
-- **Pending verification.** Follow these instructions on a clean machine or fresh clone with a new environment and no cached model. Then disconnect from the internet, restart Flask, and scan, correct, save, reopen, and search from the browser. The Day 4 notes list these clean setup and offline checks as planned. [Day 4 notes](DAY4_NOTES.txt)
+- Search matches saved item names. Locations cannot be deleted from the page. The detector sample unit test remains skipped. The standalone sample command above exercises the real model.
 
 ## Technical reference
 

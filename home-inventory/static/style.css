@@ -125,7 +125,6 @@ svg { width: 1.1em; height: 1.1em; fill: currentColor; flex: none; }
   box-shadow: 3px 3px 0 var(--ink);
 }
 
-.nav-item.is-disabled { color: var(--muted); cursor: not-allowed; }
 a.nav-item:not(.is-active):hover { background: var(--peach-deep); border-color: var(--ink); }
 
 .nav-count {
@@ -138,17 +137,6 @@ a.nav-item:not(.is-active):hover { background: var(--peach-deep); border-color: 
   color: var(--plum);
   background: var(--lavender);
   border: 1.5px solid var(--lavender-deep);
-  border-radius: 99px;
-}
-
-.soon {
-  margin-left: auto;
-  font-style: normal;
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 1px 6px;
-  border: 1.5px dashed var(--muted);
   border-radius: 99px;
 }
 
@@ -768,7 +756,6 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--cream); pad
   .brand { margin: 0; }
   .nav { grid-auto-flow: column; gap: 4px; }
   .nav-item { padding: 6px 10px; }
-  .nav-item.is-disabled span, .soon { display: none; }
   .sidebar-leaf { display: none; }
 
   .window-body { padding: 18px 16px; }
